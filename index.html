@@ -1,27 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Q4 Drill 1</title>
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q4 Drill 1</title>
+
 <style>
-    #error{
+
+body{
+    font-family: Arial;
+    height:100vh;
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+form{
+    background:black;
+    color:white;
+    padding:30px;
+    width:400px;
+    border:3px solid blue;
+    border-radius:10px;
+    text-align:center;
+}
+
+button{
+    background:blue;
+    color:white;
+    border:none;
+    padding:8px;
+    cursor:pointer;
+    margin-top:5px;
+}
+
+#error{
     color:red;
 }
+
+#instructions{
+    margin-top:10px;
+}
+
 </style>
+</head>
+
 <body>
+
+<form onsubmit="checkConsumption(); return false;">
 
 <h2>Electricity Consumption Classifier</h2>
 
 <label>kWh:</label>
 <input type="number" id="kwh">
 
-<button onclick="checkConsumption()">Consumption Classification</button>
+<br><br>
+
+<button type="submit">Consumption Classification</button>
+
+<br>
+
+<details>
+<summary>Consumption Guide</summary>
+<p>Lifeline Consumder: 0 - 100 kWh<br>
+Low Consumption: 101 - 200 kWh<br>
+Average Consumption: 201 - 300 kWh<br>
+High Consumption: 301 - 500 kWh<br>
+Very High Consumption: Above 500 kWh</p>
+</details>
+
+<button type="button" onclick="showInstructions()">Show Instructions</button>
 
 <p id="error"></p>
 
+<p id="instructions"></p>
+
+</form>
+
 <script>
+
+function showInstructions(){
+document.getElementById("instructions").innerHTML =
+"<b>Consumption Guide</b><br><br>" +
+"Lifeline Consumer: 0 - 100 kWh<br>" +
+"Low Consumption: 101 - 200 kWh<br>" +
+"Average Consumption: 201 - 300 kWh<br>" +
+"High Consumption: 301 - 500 kWh<br>" +
+"Very High Consumption: Above 500 kWh";
+}
 
 function checkConsumption(){
 
@@ -54,10 +121,6 @@ function checkConsumption(){
     else if(kwh > 500){
         document.getElementById("error").innerHTML = "";
         alert("Very High Consumption: Heavy electricity users");
-    }
-
-    else{
-        alert("Impossible to classify.");
     }
 
 }
